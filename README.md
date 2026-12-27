@@ -14,6 +14,7 @@ This repository is a hands-on playground for teaching engineers how to collabora
 | `step-2/` | Prompt file starter (`step-2/prompts`). Centralize reusable prompt templates so participants don’t have to retype long instructions. |
 | `step-3/` | Skills library (`step-3/skills/`). Capture domain-specific “recipes” (e.g., “write Vitest spec for Angular standalone component”) that Copilot or agents can reuse. |
 | `step-4/` | Multi-step workflows (`step-4/agents/`, `step-4/skills/`). Stitch prompts + skills into agent pipelines that analyze components, draft plans, write tests, and validate results. |
+| `step-5/` | Sub-agent tutorial (`step-5/agents/`). Specialized sub-agents working in parallel for advanced multi-agent coordination. |
 | `.github/` | Repo-level automation hooks (useful later when you roll out PR checks, workflows, etc.). Currently empty in this skeleton. |
 
 ---
@@ -49,16 +50,24 @@ This repository is a hands-on playground for teaching engineers how to collabora
      3. Agent runs `npm run test:coverage` and reports gaps.  
    - This step demonstrates how Copilot (or any LLM agent) can be guided end-to-end with minimal human editing.
 
+6. **Step 5 – Sub-agent tutorial (parallel processing)**  
+   - Introduce specialized sub-agents that work in parallel (`step-5/agents/`).  
+   - Example workflow:  
+     1. Test Analyzer sub-agent examines component code.  
+     2. Test Generator sub-agent implements tests based on analysis.  
+   - This step shows advanced multi-agent coordination and specialization benefits.
+
 ## Decision matrix
 
 | Scenario | Use this |
 | --- | --- |
 | One-off clarification or exploratory question | **Prompt** (ask Copilot inline or in chat) |
 | Enforcing team-wide coding/test standards | **Custom instructions** (e.g., `angular-example-app/.github/copilot-instructions.md`) |
-| “Copy/paste” reusable requests | **Prompt file** (shared templates in `step-2/prompts`) |
+| "Copy/paste" reusable requests | **Prompt file** (shared templates in `step-2/prompts`) |
 | Large multi-part work items | **Agent mode / Copilot coding agent** (delegate as a multi-step job) |
 | Specialized repeatable workflows | **Custom agent** (store flows in `step-4/agents/`) |
 | Procedural knowledge, scripts, validation steps, domain playbooks | **Skill** (documented in `step-3/skills/`) |
+| Parallel specialized tasks | **Sub-agent tutorial** (use `step-5/agents/` for coordinated multi-agent workflows) |
 ---
 
 ## Running the Angular example app
@@ -89,7 +98,7 @@ The authoritative guardrails live in **`angular-example-app/.github/copilot-inst
 - `vi.spyOn`/`vi.fn` usage instead of Jasmine APIs.
 - Preferred command: `npm run test:coverage`.
 
-Reference them directly from Copilot (Command Palette → “Open Copilot Instructions”) or by copying the file contents into Copilot Chat before a session.
+Reference them directly from Copilot (Command Palette → "Open Copilot Instructions") or by copying the file contents into Copilot Chat before a session.
 
 ---
 
@@ -108,6 +117,7 @@ Reference them directly from Copilot (Command Palette → “Open Copilot Instru
 1. Flesh out `step-2/prompts` with your preferred templates.  
 2. Add real skill definitions to `step-3/skills/` (Markdown outlines or structured JSON).  
 3. Define at least one end-to-end workflow under `step-4/agents/`.  
-4. During workshops, capture lessons learned directly into these folders so future cohorts inherit better guidance.
+4. Explore `step-5/agents/` for advanced multi-agent coordination exercises.  
+5. During workshops, capture lessons learned directly into these folders so future cohorts inherit better guidance.
 
-Happy training—use these steps to show how Copilot evolves from “autocomplete sidekick” into a controllable part of your Angular testing workflow.
+Happy training—use these steps to show how Copilot evolves from "autocomplete sidekick" into a controllable part of your Angular testing workflow.
